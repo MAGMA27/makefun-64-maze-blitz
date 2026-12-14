@@ -79,7 +79,6 @@ def solve() -> None:
 
         pos = end
 
-    os.makedirs(out_dir, exist_ok=True)
     with open(f"{out_dir}/{in_name[:-3]}.out", "wb") as f:
         f.write(("\n".join(out) + "\n").encode())
 
