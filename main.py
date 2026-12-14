@@ -18,18 +18,15 @@ def solve() -> None:
     if b"\r" in data:
         data = data.replace(b"\r", b"")
 
-    tbl = bytearray(b"0" * 256)
-    tbl[46] = 49  # '.'
-    tbl[83] = 49  # 'S'
-    tbl[69] = 49  # 'E'
-    trans = bytes(tbl)
+    trans = bytes(49 if i in (46, 83, 69) else 48 for i in range(256))
 
     nl = data.find(10)
     t = int(data[:nl])
     pos = nl + 1
-    out: list[str] = []
+    out = []
     append = out.append
     find = data.find
+    to_str = str
 
     for _ in range(t):
         nl = find(10, pos)
@@ -58,7 +55,7 @@ def solve() -> None:
             nxt = (f1 << 1) | (f1 >> 1) | (f1 << w) | (f1 >> w)
             steps += 1
             if nxt & f2:
-                append(str(steps))
+                append(to_str(steps))
                 break
             f1 = nxt & rem
             if not f1:
@@ -69,7 +66,7 @@ def solve() -> None:
             nxt = (f2 << 1) | (f2 >> 1) | (f2 << w) | (f2 >> w)
             steps += 1
             if nxt & f1:
-                append(str(steps))
+                append(to_str(steps))
                 break
             f2 = nxt & rem
             if not f2:
